@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import csv
 from datetime import datetime, timedelta, timezone
+from getpass import getpass
 from html import escape
 import json
 from math import isfinite, log1p
@@ -64,7 +65,9 @@ def lookup(record, path):
 
 
 def live_events(config, start, end):
-    apify_key, exa_key = os.environ['APIFY_TOKEN'], os.environ['EXA_API_KEY']
+    apify_key, exa_key = os.environ.get('APIFY_TOKEN'), os.environ.get('EXA_API_KEY')
+    if not apify_key or not exa_key:
+        raise ValueError('Set APIFY_TOKEN and EXA_API_KEY or use --prompt-keys')
     for source in sorted({s for group in SOURCES.values() for s in group}):
         adapter = config['sources'][source]
         if (not adapter.get('actor_id') or not adapter.get('input')
@@ -305,6 +308,8 @@ def main():
     parser.add_argument('--config', type=Path)
     parser.add_argument('--as-of')
     parser.add_argument('--export-events', action='store_true')
+    parser.add_argument('--prompt-keys', action='store_true',
+                        help='Enter missing provider credentials privately in an interactive terminal')
     parser.add_argument('--out', type=Path, default=Path('report'))
     args = parser.parse_args()
     if args.mode == 'demo':
@@ -321,6 +326,10 @@ def main():
             start = end - timedelta(days=10)
             bars = [r for r in bars if start <= utc(r['close_at']) <= end]
             config = json.loads(args.config.read_text(encoding='utf-8'))
+            if args.prompt_keys:
+                for key in ('APIFY_TOKEN', 'EXA_API_KEY'):
+                    if not os.environ.get(key):
+                        os.environ[key] = getpass(f'{key}: ').strip()
             events = live_events(config, start, end)
             events = [e for e in events if isinstance(e.get('timestamp'), str)
                       and re.match(r'^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$', e['timestamp'])]
