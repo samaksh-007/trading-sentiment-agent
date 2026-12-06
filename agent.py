@@ -269,6 +269,10 @@ def write_report(output, folds, forecasts, mode):
     headers = ['Exchange','Ticker','Asset','Close time (UTC)','Mentions','Social sentiment','Sentiment direction',
                'Source counts¹','Close','Next close','Forecast direction','Support','Resistance','Position']
     save_csv('forecast.csv', headers, map(forecast_row, predictions))
+    if mode == 'live':
+        save_csv('coverage.csv', ['Exchange', 'Ticker', 'Cutoff UTC',
+                 'Social source 1 items', 'Social source 2 items', 'Exa items'],
+                 ((r['exchange'], r['ticker'], r['at'].isoformat(), *r['counts']) for r in predictions))
     def table(header, records):
         head = ''.join(f'<th>{escape(str(v))}</th>' for v in header)
         body = ''.join('<tr>' + ''.join(f'<td>{escape(str(v))}</td>' for v in row) + '</tr>' for row in records)
@@ -276,6 +280,10 @@ def write_report(output, folds, forecasts, mode):
     label = {'demo': 'SYNTHETIC DEMO DATA', 'live': 'LIVE SOURCES / RETROSPECTIVE EVALUATION',
              'replay': 'USER-SUPPLIED REPLAY DATA',
              'price': 'REAL PRICE BARS · SENTIMENT FEEDS PENDING'}[mode]
+    missing = [r['ticker'] for r in predictions if not all(r['counts'])]
+    coverage = ''
+    if mode == 'live' and missing:
+        coverage = '<p>At least one feed returned no eligible items in the final 72-hour window for ' + escape(', '.join(missing)) + '.</p>'
     sections = []
     for exchange, currency in [('HKEX','HKD'),('KRX','KRW')]:
         group = [r for r in predictions if r['exchange'] == exchange]
@@ -293,7 +301,7 @@ section{{background:white;margin-top:18px;padding:22px;border-radius:14px}}h1,h2
 .rank div{{background:#e6eef2;border-radius:8px;height:12px}}.rank span{{display:block;background:#007f72;height:100%;border-radius:8px}}
 .table{{overflow:auto}}table{{border-collapse:collapse;width:100%;margin-top:14px}}th,td{{padding:9px;text-align:left;border-bottom:1px solid #dbe3ea}}th{{background:#edf6f5}}</style>
 <main><header><strong>{label}</strong><h1>Market Sentiment Monitor</h1>
-<p>Next-session closes for Hong Kong and South Korea. Mentions are ranked within each exchange.</p></header>
+<p>Next-session closes for Hong Kong and South Korea. Mentions are ranked within each exchange.</p>{coverage}</header>
 {''.join(sections)}<section><h2>Walk-forward validation</h2>{metric_table}
 <p>¹ Source counts follow HKEX: LIHKG / Telegram / Exa and KRX: Naver / Telegram / Exa. Counts cover 72 hours before each close.</p>
 <p>Support and resistance are rolling 20-session lows and highs. Position is None because the pipeline does not execute orders.</p>
