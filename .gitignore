@@ -1,0 +1,8 @@
+.env
+.env.*
+.venv/
+__pycache__/
+live.json
+events.jsonl
+bars.csv
+report/

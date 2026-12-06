@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "lihkg": {
+      "actor_id": "claude_code_reviewer/lihkg-scraper-en",
+      "input": {"mode": "search", "keywords": "$queries", "dateFrom": "$start_us", "order": "desc_create_time", "maxItems": 15},
+      "fields": {"id": "thread_id", "timestamp": "created_at", "text": "title", "likes": "like_count"}
+    },
+    "telegram": {
+      "actor_id": "practicalsystems/telegram-channel-scraper",
+      "input": {"channels": ["REPLACE_WITH_PUBLIC_HK_MARKET_CHANNEL"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
+      "fields": {"id": "url", "timestamp": "date", "text": "text", "likes": "reactions", "reposts": "forwards", "views": "views", "followers": "subscriberCount"}
+    },
+    "naver": {
+      "actor_id": "hgservices/naver-stock-discussion-scraper",
+      "input": {"stocks": ["$code"], "dateFrom": "$start_date", "maxResults": 150},
+      "fields": {"id": "postId", "timestamp": "writtenAt", "text": "text", "likes": "likes", "views": "views"}
+    },
+    "telegram_kr": {
+      "actor_id": "practicalsystems/telegram-channel-scraper",
+      "input": {"channels": ["REPLACE_WITH_PUBLIC_KR_MARKET_CHANNEL"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
+      "fields": {"id": "url", "timestamp": "date", "text": "text", "likes": "reactions", "reposts": "forwards", "views": "views", "followers": "subscriberCount"}
+    }
+  }
+}
