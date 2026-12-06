@@ -7,7 +7,7 @@
     },
     "telegram": {
       "actor_id": "practicalsystems/telegram-channel-scraper",
-      "input": {"channels": ["REPLACE_WITH_PUBLIC_HK_MARKET_CHANNEL"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
+      "input": {"channels": ["StockIntelligence"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
       "fields": {"id": "url", "timestamp": "date", "text": "text", "likes": "reactions", "reposts": "forwards", "views": "views", "followers": "subscriberCount"}
     },
     "naver": {
@@ -17,7 +17,7 @@
     },
     "telegram_kr": {
       "actor_id": "practicalsystems/telegram-channel-scraper",
-      "input": {"channels": ["REPLACE_WITH_PUBLIC_KR_MARKET_CHANNEL"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
+      "input": {"channels": ["stock_messenger"], "keywords": "$queries", "postedWithinDays": 10, "maxItems": 150},
       "fields": {"id": "url", "timestamp": "date", "text": "text", "likes": "reactions", "reposts": "forwards", "views": "views", "followers": "subscriberCount"}
     }
   }
