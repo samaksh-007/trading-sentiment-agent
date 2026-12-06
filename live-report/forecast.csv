@@ -1,0 +1,11 @@
+﻿Exchange,Ticker,Asset,Close time (UTC),Mentions,Social sentiment,Sentiment direction,Source counts¹,Close,Next close,Forecast direction,Support,Resistance,Position
+HKEX,1810.HK,Xiaomi,2026-12-04T08:10:00+00:00,16,+0.00,Neutral,0/16/4,24.02,23.64,Down,23.72,27.84,None
+HKEX,9988.HK,Alibaba,2026-12-04T08:10:00+00:00,10,+0.00,Neutral,2/8/4,83.75,83.35,Down,82.50,89.30,None
+HKEX,0700.HK,Tencent,2026-12-04T08:10:00+00:00,8,+0.00,Neutral,0/8/4,334.40,329.38,Down,334.20,359.80,None
+HKEX,3690.HK,Meituan,2026-12-04T08:10:00+00:00,5,+0.00,Neutral,0/5/0,63.95,65.73,Up,62.65,69.90,None
+HKEX,0005.HK,HSBC,2026-12-04T08:10:00+00:00,1,+0.00,Neutral,1/0/3,129.20,129.65,Up,128.10,133.10,None
+KRX,035420.KS,Naver,2026-12-04T06:30:00+00:00,26,+0.00,Neutral,0/26/6,"162,200.00","162,044.86",Flat,"158,000.00","173,100.00",None
+KRX,005930.KS,Samsung Electronics,2026-12-04T06:30:00+00:00,1,+0.00,Neutral,0/1/2,"188,800.00","191,108.10",Up,"169,000.00","210,500.00",None
+KRX,000660.KS,SK Hynix,2026-12-04T06:30:00+00:00,0,+0.00,Neutral,0/0/4,"1,253,000.00","1,269,788.06",Up,"1,022,000.00","1,431,000.00",None
+KRX,005380.KS,Hyundai Motor,2026-12-04T06:30:00+00:00,0,+0.00,Neutral,0/0/9,"269,500.00","272,030.43",Up,"258,000.00","296,000.00",None
+KRX,068270.KS,Celltrion,2026-12-04T06:30:00+00:00,0,+0.00,Neutral,0/0/8,"218,000.00","221,293.47",Up,"213,000.00","227,500.00",None
